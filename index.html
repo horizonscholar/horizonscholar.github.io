@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Horizon Scholars of Scotch Plains-Fanwood — Summer math tutoring for middle school students."
+    />
+    <title>Horizon Scholars of SPF — Summer Tutoring</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="bg__grid"></div>
+      <div class="bg__orb bg__orb--a"></div>
+      <div class="bg__orb bg__orb--b"></div>
+      <div class="bg__orb bg__orb--c"></div>
+    </div>
+
+    <header class="header" data-build>
+      <a class="brand" href="#top" aria-label="Horizon Scholars of SPF">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__text">Horizon Scholars of SPF</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <button
+          class="themeSwitch"
+          type="button"
+          id="themeToggle"
+          aria-label="Toggle theme"
+          aria-pressed="false"
+          title="Toggle light/dark"
+        >
+          <span class="themeSwitch__track" aria-hidden="true">
+            <span class="themeSwitch__glow" aria-hidden="true"></span>
+            <span class="themeSwitch__thumb" aria-hidden="true"></span>
+          </span>
+        </button>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="nav__toggleLines" aria-hidden="true"></span>
+        </button>
+        <div class="nav__links" data-nav-links>
+          <a href="#program">Program</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#syllabus">Syllabus</a>
+          <a href="#syllabus-6th" class="nav__sub">6th Grade</a>
+          <a href="#syllabus-7th" class="nav__sub">7th Grade</a>
+          <a href="#syllabus-8th" class="nav__sub">8th / Algebra 1</a>
+          <a href="#materials">Materials</a>
+          <a href="#location">Location</a>
+          <a href="#about">About</a>
+          <a href="#signup" class="nav__cta">Sign up</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" data-build>
+        <div class="hero__inner">
+          <div class="hero__copy">
+            <div class="pill" data-content="pill"></div>
+            <h1 class="hero__title" data-content="heroTitle"></h1>
+            <p class="hero__subtitle" data-content="heroSubtitle"></p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#signup" data-content="primaryCta"></a>
+              <a class="btn btn--ghost" href="#pricing" data-content="secondaryCta"></a>
+            </div>
+
+            <div class="hero__stats" role="list">
+              <div class="stat" role="listitem" data-build>
+                <div class="stat__num" data-content="stat1Num"></div>
+                <div class="stat__label" data-content="stat1Label"></div>
+              </div>
+              <div class="stat" role="listitem" data-build>
+                <div class="stat__num" data-content="stat2Num"></div>
+                <div class="stat__label" data-content="stat2Label"></div>
+              </div>
+              <div class="stat" role="listitem" data-build>
+                <div class="stat__num" data-content="stat3Num"></div>
+                <div class="stat__label" data-content="stat3Label"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__card" data-build>
+            <div class="card">
+              <div class="card__top">
+                <div class="card__badge" data-content="cardBadge"></div>
+                <div class="card__headline" data-content="cardHeadline"></div>
+              </div>
+              <div class="card__list" id="heroHighlights" aria-label="Highlights"></div>
+              <div class="card__note" data-content="cardNote"></div>
+              <a class="card__cta" href="#signup" data-content="cardCta"></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="program" class="section" data-build>
+        <div class="container">
+          <header class="section__header">
+            <h2 data-content="programTitle"></h2>
+            <p data-content="programIntro"></p>
+          </header>
+
+          <div class="grid grid--3">
+            <article class="tile" data-build>
+              <h3 data-content="programCard1Title"></h3>
+              <p data-content="programCard1Body"></p>
+            </article>
+            <article class="tile" data-build>
+              <h3 data-content="programCard2Title"></h3>
+              <p data-content="programCard2Body"></p>
+            </article>
+            <article class="tile" data-build>
+              <h3 data-content="programCard3Title"></h3>
+              <p data-content="programCard3Body"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section section--alt" data-build>
+        <div class="container">
+          <header class="section__header">
+            <h2 data-content="pricingTitle"></h2>
+            <p data-content="pricingIntro"></p>
+          </header>
+
+          <div class="pricing">
+            <div class="pricing__panel" data-build>
+              <div class="pricing__eyebrow" data-content="pricingEyebrow"></div>
+              <h3 class="pricing__headline" data-content="pricingHeadline"></h3>
+              <p class="pricing__sub" data-content="pricingSub"></p>
+
+              <div class="pricing__calculator" aria-label="Unit pricing calculator">
+                <label class="field">
+                  <span class="field__label" data-content="calcLabel"></span>
+                  <div class="field__control">
+                    <input id="unitsRange" type="range" min="1" max="6" value="1" step="1" />
+                    <div class="field__rangeMeta">
+                      <span><span id="unitsValue">1</span> <span data-content="calcUnitsWord"></span></span>
+                      <span class="field__price" id="totalPrice">$90</span>
+                    </div>
+                  </div>
+                </label>
+                <div class="pricing__fineprint" data-content="pricingFineprint"></div>
+              </div>
+            </div>
+
+            <div class="pricing__table" data-build>
+              <div class="table">
+                <div class="table__head">
+                  <div data-content="tableCol1"></div>
+                  <div data-content="tableCol2"></div>
+                </div>
+                <div id="pricingRows" class="table__body"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout" data-build>
+            <div class="callout__icon" aria-hidden="true"></div>
+            <div>
+              <h3 data-content="scheduleTitle"></h3>
+              <p data-content="scheduleBody"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="syllabus" class="section" data-build>
+        <div class="container">
+          <header class="section__header">
+            <h2 data-content="syllabusTitle"></h2>
+            <p data-content="syllabusIntro"></p>
+          </header>
+
+          <div id="syllabusCourses" class="syllabusCourses" aria-label="Course syllabi"></div>
+        </div>
+      </section>
+
+      <section id="materials" class="section section--alt" data-build>
+        <div class="container">
+          <header class="section__header">
+            <h2 data-content="materialsTitle"></h2>
+            <p data-content="materialsIntro"></p>
+          </header>
+          <div class="grid grid--3">
+            <article class="tile" data-build>
+              <h3 data-content="materialsCard1Title"></h3>
+              <p data-content="materialsCard1Body"></p>
+            </article>
+            <article class="tile" data-build>
+              <h3 data-content="materialsCard2Title"></h3>
+              <p data-content="materialsCard2Body"></p>
+            </article>
+            <article class="tile" data-build>
+              <h3 data-content="materialsCard3Title"></h3>
+              <p data-content="materialsCard3Body"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="location" class="section" data-build>
+        <div class="container">
+          <header class="section__header">
+            <h2 data-content="locationTitle"></h2>
+            <p data-content="locationIntro"></p>
+          </header>
+
+          <div class="grid grid--2">
+            <article class="tile tile--big" data-build>
+              <h3 data-content="locationCardTitle"></h3>
+              <p class="mono" data-content="locationAddress"></p>
+              <p data-content="locationBody"></p>
+              <div class="actions">
+                <a class="btn btn--primary" id="mapsLink" target="_blank" rel="noreferrer">Open in Maps</a>
+                <a class="btn btn--ghost" href="#signup" data-content="locationCta"></a>
+              </div>
+            </article>
+
+            <article class="tile tile--big" data-build>
+              <h3 data-content="detailsTitle"></h3>
+              <div class="list" id="detailsList" aria-label="Details"></div>
+              <div class="divider"></div>
+              <h3 data-content="comingSoonTitle"></h3>
+              <p data-content="comingSoonBody"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section section--alt" data-build>
+        <div class="container">
+          <header class="section__header">
+            <h2 data-content="aboutTitle"></h2>
+            <p data-content="aboutIntro"></p>
+          </header>
+
+          <div class="grid grid--2">
+            <article class="profile" data-build>
+              <div class="profile__top">
+                <div class="profile__avatar" aria-hidden="true">AR</div>
+                <div>
+                  <h3 data-content="arnavName"></h3>
+                  <p class="muted" data-content="arnavTag"></p>
+                </div>
+              </div>
+              <div class="profile__body" data-content="arnavBio"></div>
+            </article>
+
+            <article class="profile" data-build>
+              <div class="profile__top">
+                <div class="profile__avatar" aria-hidden="true">VB</div>
+                <div>
+                  <h3 data-content="vyomName"></h3>
+                  <p class="muted" data-content="vyomTag"></p>
+                </div>
+              </div>
+              <div class="profile__body" data-content="vyomBio"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="signup" class="section" data-build>
+        <div class="container">
+          <div class="signup" data-build>
+            <div class="signup__copy">
+              <h2 data-content="signupTitle"></h2>
+              <p data-content="signupBody"></p>
+              <div class="list" id="signupList" aria-label="Sign up steps"></div>
+            </div>
+            <div class="form" data-build aria-label="Sign up form options">
+              <p class="form__disclaimer" data-content="signupOpenFormLabel"></p>
+              <a class="btn btn--primary" id="googleFormLink" target="_blank" rel="noreferrer" data-content="signupButton"></a>
+            </div>
+          </div>
+          <div class="googleFormEmbed" data-build>
+            <iframe id="googleFormEmbed" title="Horizon Scholars Sign Up Form" loading="lazy">Loading...</iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" data-build>
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <div class="brand__mark" aria-hidden="true"></div>
+          <div>
+            <div class="footer__title" data-content="footerTitle"></div>
+            <div class="footer__sub" data-content="footerSub"></div>
+          </div>
+        </div>
+        <div class="footer__links">
+          <a href="#pricing">Pricing</a>
+          <a href="#syllabus">Syllabus</a>
+          <a href="#location">Location</a>
+          <a href="#about">About</a>
+        </div>
+      </div>
+    </footer>
+
+    <p class="siteCredit" data-content="siteCredit"></p>
+
+    <script src="./content.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

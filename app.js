@@ -112,6 +112,15 @@
     vyomTag: c.about.vyom.tag,
     vyomBio: c.about.vyom.bio,
 
+    // Contact section
+    contactTitle: c.contact.title,
+    contactIntro: c.contact.intro,
+    contactEmail: c.contact.email,
+    contactPhone: c.contact.phone,
+    contactEmailLabel: c.contact.emailLabel,
+    contactPhoneLabel: c.contact.phoneLabel,
+    contactNote: c.contact.note,
+
     signupTitle: c.signup.title,
     signupBody: c.signup.body,
     signupOpenFormLabel: c.signup.openFormLabel,
@@ -129,6 +138,19 @@
     if (value === undefined) return;
     el.textContent = value;
   });
+
+  // Update email href dynamically from content
+  const contactEmailLink = $('#contactEmailLink');
+  if (contactEmailLink && c.contact.email) {
+    contactEmailLink.href = `mailto:${c.contact.email}`;
+  }
+
+  // Update phone href dynamically from content
+  const contactPhoneLink = $('#contactPhoneLink');
+  if (contactPhoneLink && c.contact.phone) {
+    const digits = c.contact.phone.replace(/[^0-9]/g, '');
+    contactPhoneLink.href = `tel:+${digits}`;
+  }
 
   // Hero highlights chips
   const heroHighlights = $('#heroHighlights');
@@ -181,6 +203,57 @@
         `;
       })
       .join('');
+  }
+
+  // FAQ accordion
+  const faqList = $('#faqList');
+  if (faqList && Array.isArray(c.contact.faqs)) {
+    faqList.innerHTML = c.contact.faqs
+      .map(
+        (item, i) => `
+        <div class="faq__item" data-build>
+          <button
+            class="faq__q"
+            type="button"
+            aria-expanded="false"
+            aria-controls="faq-answer-${i}"
+            id="faq-btn-${i}"
+          >
+            <span>${escapeHtml(item.q)}</span>
+            <span class="faq__chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div
+            class="faq__a"
+            id="faq-answer-${i}"
+            role="region"
+            aria-labelledby="faq-btn-${i}"
+            hidden
+          >${escapeHtml(item.a)}</div>
+        </div>
+      `
+      )
+      .join('');
+
+    // Accordion toggle
+    faqList.addEventListener('click', (e) => {
+      const btn = e.target instanceof Element ? e.target.closest('.faq__q') : null;
+      if (!btn) return;
+      const item = btn.closest('.faq__item');
+      const answer = item?.querySelector('.faq__a');
+      if (!answer) return;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      // Close all others
+      $$('.faq__q', faqList).forEach((b) => {
+        b.setAttribute('aria-expanded', 'false');
+        b.closest('.faq__item')?.querySelector('.faq__a')?.setAttribute('hidden', '');
+      });
+      if (!isOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        answer.removeAttribute('hidden');
+      }
+    });
   }
 
   // Google Form link + embed
@@ -282,7 +355,7 @@
     });
   }
 
-  // “Build itself” animation (scroll-triggered)
+  // "Build itself" animation (scroll-triggered)
   const buildEls = $$('[data-build]');
   buildEls.forEach((el, i) => {
     el.setAttribute('data-stagger', String((i % 3) + 1));
@@ -325,4 +398,3 @@
       .replaceAll("'", '&#039;');
   }
 })();
-

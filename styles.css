@@ -846,6 +846,205 @@ input[type='range'] {
   font-weight: 520;
 }
 
+/* ── Contact & FAQs ── */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.contact__channels {
+  display: grid;
+  gap: 12px;
+}
+
+.contactCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 16px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
+  text-decoration: none;
+  color: var(--text);
+  transition: transform var(--dur) var(--ease), background var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease), border var(--dur) var(--ease);
+}
+
+.contactCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.42);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.contactCard--email:hover {
+  border-color: rgba(124, 58, 237, 0.4);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.10), rgba(255, 255, 255, 0.03));
+}
+
+.contactCard--phone:hover {
+  border-color: rgba(34, 197, 94, 0.4);
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.10), rgba(255, 255, 255, 0.03));
+}
+
+.contactCard__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.contactCard--email .contactCard__icon {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), transparent 55%),
+    linear-gradient(135deg, rgba(124, 58, 237, 0.85), rgba(56, 189, 248, 0.7));
+  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.22);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.contactCard--phone .contactCard__icon {
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), transparent 55%),
+    linear-gradient(135deg, rgba(34, 197, 94, 0.85), rgba(56, 189, 248, 0.65));
+  box-shadow: 0 12px 32px rgba(34, 197, 94, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.contactCard__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.contactCard__label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted2);
+  margin-bottom: 4px;
+}
+
+.contactCard__value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contactCard__arrow {
+  color: var(--muted2);
+  font-size: 18px;
+  transition: transform var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.contactCard:hover .contactCard__arrow {
+  transform: translateX(3px);
+  color: var(--text);
+}
+
+.contactNote {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: var(--radius2);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.contactNote__icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--muted2);
+}
+
+.contactNote p {
+  margin: 0;
+  color: var(--muted2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* FAQ accordion */
+.faq {
+  border-radius: calc(var(--radius) + 4px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
+}
+
+.faq__item {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.faq__item:first-child {
+  border-top: none;
+}
+
+.faq__q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease);
+}
+
+.faq__q:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.faq__q[aria-expanded='true'] {
+  background: rgba(124, 58, 237, 0.08);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.faq__chevron {
+  flex-shrink: 0;
+  color: var(--muted2);
+  transition: transform 380ms var(--ease), color 380ms var(--ease);
+  display: flex;
+  align-items: center;
+}
+
+.faq__q[aria-expanded='true'] .faq__chevron {
+  transform: rotate(180deg);
+  color: rgba(124, 58, 237, 0.8);
+}
+
+.faq__a {
+  padding: 0 16px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.7;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(124, 58, 237, 0.05);
+}
+
+.faq__a[hidden] {
+  display: none;
+}
+
+/* ── Signup ── */
 .signup {
   border-radius: calc(var(--radius) + 10px);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -884,84 +1083,6 @@ input[type='range'] {
   color: rgba(255, 255, 255, 0.86);
   font-weight: 750;
   font-size: 13px;
-}
-
-/* Table-based form layout */
-.formTable {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0 10px;
-  margin-bottom: 12px;
-}
-
-.formTable th,
-.formTable td {
-  vertical-align: middle;
-}
-
-.formTable th[scope='row'] {
-  width: 44%;
-  text-align: left;
-  padding-right: 12px;
-  color: rgba(255, 255, 255, 0.86);
-  font-weight: 800;
-  font-size: 13px;
-}
-
-[data-theme='light'] .formTable th[scope='row'] {
-  color: rgba(4, 10, 22, 0.78);
-}
-
-.formTable td {
-  width: 56%;
-}
-
-.formTable__section th {
-  padding: 10px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-[data-theme='light'] .formTable__section th {
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.10);
-  color: rgba(4, 10, 22, 0.72);
-}
-
-.formTable label {
-  cursor: pointer;
-}
-
-.formTable input,
-.formTable select {
-  margin: 0;
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.9);
-  padding: 12px 12px;
-  font: inherit;
-  outline: none;
-}
-
-textarea {
-  resize: vertical;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: rgba(255, 255, 255, 0.45);
 }
 
 .form__disclaimer {
@@ -1050,7 +1171,7 @@ textarea::placeholder {
   pointer-events: none;
 }
 
-/* “Building itself” animation */
+/* "Building itself" animation */
 [data-build] {
   opacity: 0;
   transform: translate3d(0, 16px, 0) scale(0.985);
@@ -1088,6 +1209,9 @@ textarea::placeholder {
   .pricing {
     grid-template-columns: 1fr;
   }
+  .contact {
+    grid-template-columns: 1fr;
+  }
   .signup {
     grid-template-columns: 1fr;
   }
@@ -1106,18 +1230,6 @@ textarea::placeholder {
   }
   .form__row {
     grid-template-columns: 1fr;
-  }
-  .formTable {
-    border-spacing: 0 8px;
-  }
-  .formTable th[scope='row'] {
-    width: auto;
-    display: block;
-    padding: 0 0 6px;
-  }
-  .formTable td {
-    width: auto;
-    display: block;
   }
   .header {
     overflow: visible;
@@ -1169,6 +1281,9 @@ textarea::placeholder {
   }
   .nav__sub {
     padding-left: 22px;
+    font-size: 12px;
+  }
+  .contactCard__value {
     font-size: 12px;
   }
 }

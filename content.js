@@ -148,7 +148,7 @@ window.SITE_CONTENT = {
 
   materials: {
     title: 'Materials',
-    intro: 'Bring these to every session so you’re ready to work.',
+    intro: 'Bring these to every session so you're ready to work.',
     cards: [
       {
         title: 'Charged iPad',
@@ -160,7 +160,7 @@ window.SITE_CONTENT = {
       },
       {
         title: 'Notebook',
-        body: 'A notebook is needed for writing and solving problems, and it’s useful to reuse for future classes.',
+        body: 'A notebook is needed for writing and solving problems, and it's useful to reuse for future classes.',
       },
     ],
   },
@@ -191,7 +191,7 @@ window.SITE_CONTENT = {
       name: 'Arnav Raut',
       tag: 'Founder • Middle school math + Algebra enthusiast',
       bio:
-        'Arnav Raut is a Distinguished Honor Roll student on track to graduating Malcolm. E. Nettingham Middle School in Scotch Plains near the top of his class. In September of 2026, he will be joining as a member of the AIT Class of 2030 at UCVTS. Arnav is a Boy Scout and has reached his Star Rank as of May 2026. He plans to get to the Eagle Scout Rank before the end of high school. Math has been one of Arnav’s best subjects and he enjoyed learning Algebra throughout middle school. Arnav and Vyom have been going to the same middle school, and he is extremely thrilled and excited to tutor anyone who joins this program.',
+        'Arnav Raut is a Distinguished Honor Roll student on track to graduating Malcolm. E. Nettingham Middle School in Scotch Plains near the top of his class. In September of 2026, he will be joining as a member of the AIT Class of 2030 at UCVTS. Arnav is a Boy Scout and has reached his Star Rank as of May 2026. He plans to get to the Eagle Scout Rank before the end of high school. Math has been one of Arnav\'s best subjects and he enjoyed learning Algebra throughout middle school. Arnav and Vyom have been going to the same middle school, and he is extremely thrilled and excited to tutor anyone who joins this program.',
     },
     vyom: {
       name: 'Vyom Bhosle',
@@ -201,13 +201,41 @@ window.SITE_CONTENT = {
     },
   },
 
+  contact: {
+    title: 'Contact & FAQs',
+    intro: 'Have a question? Reach out to a customer service advisor — we\'re happy to help.',
+    email: 'horizonscholars2@gmail.com',
+    phone: '1-352-502-6528',
+    emailLabel: 'Email us',
+    phoneLabel: 'Call us',
+    note: 'Either option works for reaching a customer service advisor. We\'ll get back to you as soon as possible.',
+    faqs: [
+      {
+        q: 'How do I sign up?',
+        a: 'Fill out the Google Form in the Sign Up section above. We\'ll follow up with dates, times, and payment details.',
+      },
+      {
+        q: 'Can my child take more than one grade level?',
+        a: 'Students sign up for one grade level per program. If you have questions about placement, reach out to us directly.',
+      },
+      {
+        q: 'What if we need to cancel or reschedule?',
+        a: 'Contact us by email or phone as soon as possible and we\'ll do our best to accommodate.',
+      },
+      {
+        q: 'Is there a discount for signing up for all 6 units?',
+        a: 'Pricing is $90 per unit regardless of how many you select. The total for all 6 units is $540.',
+      },
+    ],
+  },
+
   signup: {
     title: 'Sign up',
     body: 'Complete the official Google Form below to register for the summer program.',
     steps: [
       'Choose your grade level and course on the form.',
       'Fill in student and guardian information.',
-      'Submit — we’ll follow up with dates, times, and next steps.',
+      'Submit — we'll follow up with dates, times, and next steps.',
     ],
     openFormLabel: 'Open Google Form to sign up',
     button: 'Open Google Form',
